@@ -74,6 +74,9 @@ jobs:
         run: npm run security:check
 
       - name: Rust 依赖审计
+        - name: 安装 unzip（供 cargo-audit 安装脚本解压）
+          run: choco install unzip -y --no-progress
+
         uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2
         with:
           tool: cargo-audit
